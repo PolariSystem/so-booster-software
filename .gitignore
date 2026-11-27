@@ -1,0 +1,13 @@
+# Local design references
+/ui-ux/ideas/
+/docs/internal-planning.md
+
+# Local IDE and build output
+.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Performance traces that may include machine data
+*.etl
