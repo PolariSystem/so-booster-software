@@ -1,6 +1,6 @@
 # Contributing to daBeasto
 
-Start with the [roadmap](docs/roadmap.md) to find the sprint that owns your proposed change. The project is in predevelopment. Build and run instructions will accompany the first application solution.
+Find the story in the [product backlog](docs/product-backlog.md) and its sprint in the [roadmap](docs/roadmap.md). Read the relevant module boundary in the [architecture](docs/architecture.md) and its UX in the [desktop experience](docs/desktop-experience.md). [AGENTS.md](AGENTS.md) gives the same starting points to assistants working in the repository.
 
 ## Roles
 
@@ -14,6 +14,15 @@ Start with the [roadmap](docs/roadmap.md) to find the sprint that owns your prop
 
 One contributor may fill several roles. Each sprint closes with an internal version, a QA review, and a usability review with the product owner.
 
+## Handoff
+
+| Handoff | Include |
+| --- | --- |
+| Functional analyst to designer and developer | Story ID, acceptance criteria, and dependencies. |
+| Designer to developer | Destination, interaction states, and relevant Figma node or desktop spec. |
+| Developer to QA | What changed, the entry point, and any conditions needed to exercise it safely. |
+| QA to product owner | Fixture or hardware used, observed results against the criteria, and any remaining verification. |
+
 ## Propose and review a change
 
 1. Identify the milestone and user story. Describe the expected behavior, the current behavior, and the conditions that demonstrate the change works.
@@ -22,6 +31,24 @@ One contributor may fill several roles. Each sprint closes with an internal vers
 4. Write project documentation in English. Remove machine-specific paths, app inventory, and account information from reports shared in the public repository. Keep private design references and raw traces local.
 
 For changes prepared by an assistant, the maintainer reviews the local changes and explicitly authorizes each push or equivalent upload before it happens.
+
+## Verification
+
+Use the .NET 10 SDK on Windows for a full solution build.
+
+```powershell
+dotnet build daBeasto.slnx
+```
+
+Run the desktop prototype or the automated checks with a disposable fixture. The PowerShell 7.6 commands compile the relevant sources and exercise the Windows integration without requiring an SDK build.
+
+```powershell
+pwsh -NoProfile -Sta -File tests/storage-cleanup/Start-StorageDesktop.ps1 -TestFixture
+pwsh -NoProfile -Sta -File tests/storage-cleanup/Start-StorageDesktop.ps1 -VerifyLayout
+pwsh -NoProfile -File tests/storage-cleanup/Verify-StorageCleanup.ps1
+```
+
+Use the [storage test case](tests/storage-cleanup/test-case.md) and [verification guide](docs/verification.md) for scenario details and physical-device checks.
 
 ## First contributions
 

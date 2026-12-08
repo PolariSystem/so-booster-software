@@ -1,6 +1,8 @@
 # Local design references
 /ui-ux/ideas/
+/graphics/ideas/
 /docs/internal-planning.md
+/tests/storage-cleanup/fixtures/
 
 # Local IDE and build output
 .vs/

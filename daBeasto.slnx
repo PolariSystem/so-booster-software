@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/DaBeasto.Storage.Desktop/DaBeasto.Storage.Desktop.csproj" DefaultStartup="true" />
+  <Project Path="src/DaBeasto.Storage/DaBeasto.Storage.csproj" />
+  <Project Path="src/DaBeasto.Storage.Tool/DaBeasto.Storage.Tool.csproj" />
+</Solution>

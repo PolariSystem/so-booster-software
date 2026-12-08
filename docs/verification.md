@@ -13,6 +13,8 @@ Use this guide against the acceptance criteria of the version under review. Repo
 
 | Area | Cases to cover |
 | --- | --- |
+| Desktop shell | Check all seven routes, the six upcoming views, and retained Storage Cleanup state when navigating. Verify that the confirmation covers and blocks the sidebar. Exercise the 1100 × 680 minimum and a maximized layout. [M1-11](milestone-1-backlog.md#m1-11--navigate-the-desktop-product) |
+| Storage cleanup | Use disposable local and USB fixtures. Hold one stale file open with delete sharing. Verify that Standard mode omits it, Deep scan reports it as in use, and cleanup skips a file opened after the scan. Verify age filtering, exclusions, totals, and a single confirmation. Check confirmation invalidation, a replaced file, a newly populated folder, and a reassigned drive letter. [Storage acceptance criteria](storage-cleanup.md) |
 | Diagnostics | Processes that exit between samples, unavailable information, and minimized overhead. |
 | Work Mode | The planned applications and their supporting processes stay usable. Preview, apply, and restore agree after a normal session, a partial failure, or an interrupted session. |
 | Game Mode | Launch through the title's normal client and verify network play, audio, and peripherals with the profile active. End the session without affecting an unrelated process. |

@@ -1,0 +1,17 @@
+<ScrollViewer xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+              VerticalScrollBarVisibility="Auto">
+    <StackPanel Margin="22" MaxWidth="760" HorizontalAlignment="Left">
+        <TextBlock x:Name="ComingSoonTitle" Text="{Binding Title}" FontSize="22" FontWeight="SemiBold" />
+        <TextBlock x:Name="ComingSoonStatus" Text="{Binding AvailabilityLabel}" FontWeight="SemiBold" Margin="0,10,0,0" />
+        <TextBlock x:Name="ComingSoonSprints" Text="{Binding PlannedSprints, StringFormat='Planned for {0}'}" Margin="0,3,0,18" />
+        <TextBlock Text="Planned capabilities" FontWeight="SemiBold" Margin="0,0,0,4" />
+        <ItemsControl x:Name="ComingSoonCapabilities" ItemsSource="{Binding Capabilities}">
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,5" />
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </StackPanel>
+</ScrollViewer>

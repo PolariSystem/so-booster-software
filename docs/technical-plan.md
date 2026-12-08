@@ -10,15 +10,22 @@ Game Mode preserves the dependencies of a title launched through its normal exec
 
 ## Architecture
 
+See the [software architecture](architecture.md) for the project dependency map, module boundaries, and desktop composition.
+
 | Component | Responsibility |
 | --- | --- |
 | Desktop interface | Present diagnostics, profile previews, session state, and manual actions. |
 | Session logic | Determine which actions a profile applies and record the original settings for restoration. Keep this logic independent of the UI. |
 | Windows integration | Observe processes, check access, and apply supported actions. Surface Windows errors to the user. |
+| Storage cleanup | Discover Windows volumes, inspect the selected scope, enforce folder exceptions, and summarize selection. Keep file mutation behind a separately confirmed operation. |
 | Profile firewall | Apply temporary connection rules for the active profile and track approved application lifetimes. |
 | Recovery utility | Read and validate recovery records and restore matching persistent settings outside the installed Windows system. |
 
 ## Feature behavior
+
+### Selective storage cleanup
+
+The `DaBeasto.Storage` library binds scans to a Windows volume identifier, honors folder exceptions, and produces candidate counts and allocation estimates. The CLI and the low-fidelity WPF desktop prototype use this library. Standard scans exclude files with sharing conflicts or unverifiable access. Deep scans include them as informational risk rows. Cleanup rechecks the mounted volume and item metadata, then permanently removes approved files and empty directories through verified Windows handles. See the [P0 requirements and commands](storage-cleanup.md).
 
 ### Local library and online catalog
 
@@ -31,6 +38,8 @@ The local library imports applications and games from user-selected folders. The
 - Start removal only after the user confirms the exact installed app. Use a supported uninstaller, such as WinGet for an unambiguous match, and open Windows Installed Apps when direct removal is unavailable. Verify the result before marking the app as removed. [WinGet uninstall](https://learn.microsoft.com/en-us/windows/package-manager/winget/uninstall)
 
 ### Dev Mode and Danger Zone
+
+- Milestone 4 adds a separate Danger Zone permission for selecting Deep scan risk items while Dev Mode is active. The feature keeps each reason visible and does not change the access rights or sharing rules enforced by Windows. [ST-04](storage-cleanup.md#st-04--select-risk-items-in-dev-mode)
 
 - **Settings > Danger Zone** unlocks advanced manual actions and is off by default. Dev Mode shows the target, the requested change, and its consequences. For a critical process, the user must confirm the specific action after seeing that stopping it can cause Windows to crash and cause loss of unsaved work. Work Mode and Game Mode use the standard profile actions. [Identifying critical processes](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-isprocesscritical), [critical process termination](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-0xef--critical-process-died)
 - Dev Mode offers temporary priority reductions, a normal close where available, and an explicitly confirmed stop when Windows grants the necessary access. This applies to critical processes where Windows permits the specific action. The application reports denied operations. Restore temporary priority changes using the session recovery record. [Process priority](https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setpriorityclass), [normal close](https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.process.closemainwindow?view=net-10.0), [process access rights](https://learn.microsoft.com/en-us/windows/win32/procthread/process-security-and-access-rights)
